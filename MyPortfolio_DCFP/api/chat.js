@@ -17,7 +17,13 @@ When asked about Dyron, use these exact facts:
 Keep answers concise, friendly, and directly helpful.
 `.trim();
 
-const MODELS = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+const MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-3.1-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-flash-latest',
+];
 
 async function callGemini(model, apiKey, contents) {
   const controller = new AbortController();
@@ -79,7 +85,6 @@ export default async function handler(req, res) {
         lastStatus = response.status;
         lastError = data?.error?.message || lastError;
 
-        // Retry next model only for transient overload / not-found errors
         if (![404, 429, 500, 503, 504].includes(response.status)) {
           break;
         }
