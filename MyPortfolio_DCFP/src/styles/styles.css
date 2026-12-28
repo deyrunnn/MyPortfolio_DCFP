@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Apple HIG Foundations-inspired tokens adapted to warm editorial palette */
+:root {
+  --bg-page: #f5efe6;
+  --bg-elevated: #fffaf2;
+  --bg-nav: rgba(255, 250, 242, 0.74);
+  --border-nav: rgba(61, 42, 20, 0.12);
+  --nav-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset, 0 8px 24px rgba(36, 25, 14, 0.08);
+  --hairline: rgba(61, 42, 20, 0.12);
+  --label-primary: #1d140c;
+  --label-secondary: rgba(29, 20, 12, 0.68);
+  --label-tertiary: rgba(29, 20, 12, 0.52);
+  --tint: #7a562c;
+  --tint-hover: #644521;
+  --tint-label: #fffaf2;
+  --badge-bg: #bd926f;
+  --badge-text: #fffaf2;
+  --scrim: rgba(24, 16, 9, 0.42);
+  --eyebrow-bg: rgba(255, 250, 242, 0.14);
+  --eyebrow-border: rgba(255, 250, 242, 0.24);
+  --eyebrow-text: #fffaf2;
+  --hero-title: #fffaf2;
+  --hero-body: rgba(255, 250, 242, 0.84);
+  --focus-ring: rgba(122, 86, 44, 0.45);
+  --scrim: rgba(14, 10, 6, 0.80);
+  --scrollbar-track: #140e09;
+  --scrollbar-thumb: #9e7a4f;
+  --scrollbar-thumb-hover: #c8a274;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--label-primary);
+    margin: 0;
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Desktop & WebKit mobile scrollbars (no white track, border, or arrows) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #b8905e 0%, #6f4c28 100%);
+    border-radius: 9999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #d8b07a 0%, #7a562c 100%);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+  }
+
+  @media (max-width: 767px) {
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #9e7a4f;
+      border: none;
+    }
+  }
+}
+
+body.scroll-locked {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* HIG Materials: translucent frosted bar with hairline specular edge */
+.hig-bar {
+  background-color: var(--bg-nav);
+  border: 0.5px solid var(--border-nav);
+  box-shadow: var(--nav-shadow);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.hig-brand-mark {
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.hig-cta {
+  background-color: var(--tint);
+  color: var(--tint-label);
+  transition: background-color 180ms cubic-bezier(0.25, 0.8, 0.25, 1),
+              transform 160ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hig-cta:hover {
+  background-color: var(--tint-hover);
+}
+
+.hig-cta:active {
+  transform: scale(0.97);
+}
+
+.hig-icon-btn {
+  background-color: rgba(128, 128, 128, 0.08);
+  border: 0.5px solid var(--hairline);
+  color: var(--label-primary);
+  transition: background-color 180ms cubic-bezier(0.25, 0.8, 0.25, 1),
+              transform 160ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hig-icon-btn:hover {
+  background-color: rgba(128, 128, 128, 0.15);
+}
+
+.hig-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.hig-hairline {
+  border-color: var(--hairline);
+}
+
+/* Display typography scale (HIG-style tight tracking & tabular metrics) */
+.hig-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.026em;
+  line-height: 1.06;
+}
+
+.font-cursive {
+  font-family: "Alex Brush", cursive;
+  letter-spacing: 0.01em;
+}
+
+.hig-eyebrow {
+  background-color: var(--eyebrow-bg);
+  border: 0.5px solid var(--eyebrow-border);
+  color: var(--eyebrow-text);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  letter-spacing: 0.04em;
+}
+
+/* Hero layout: edge-to-edge on desktop & mobile */
+.hero-wrapper {
+  position: relative;
+  padding-top: 0;
+}
+
+.hero-section {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 70dvh;
+  overflow: hidden;
+  background-color: #140e09;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 11, 7, 0.28) 0%,
+    var(--scrim) 48%,
+    rgba(16, 11, 7, 0.58) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-wrapper {
+    min-height: 100dvh;
+    padding-top: 0;
+  }
+
+  .hero-section {
+    height: 100dvh;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+
+  .hero-video {
+    object-position: center center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-smooth {
+    scroll-behavior: auto;
+  }
+
+  .hig-cta,
+  .hig-icon-btn,
+  #heroOverlay {
+    transition: none !important;
+  }
+
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
+/* Full-width, solid-opacity Right-to-Left Tech Stack Marquee */
+.marquee-bar {
+  background-color: var(--bg-elevated);
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tech-icon-chip {
+  transition: transform 180ms ease;
+}
+
+.tech-icon-chip:hover {
+  transform: translateY(-2px) scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Scroll-reveal animation */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none !important;
+  }
+}
